@@ -4,6 +4,7 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const roomRoutes = require('./routes/roomRoutes');
 const customerRoutes = require('./routes/customerRoutes');
+const bookingRoutes = require('./routes/bookingRoutes')
 
 
 
@@ -13,7 +14,7 @@ app.use(express.json());
 
 app.use('/api/rooms', roomRoutes);
 app.use('/api/customers', customerRoutes);
-
+app.use('/api/bookings', bookingRoutes);
 
 app.use((err, req, res, next) => {
   if (err.code === 11000) {
